@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROFESSOR--PARI</title>
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        .profile-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 3px solid white;
+        }
+        .info-item {
+            margin: 15px 0;
+            cursor: pointer;
+            padding: 10px;
+            background-color: #222;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .info-item:hover {
+            background-color: #333;
+        }
+        .hidden-info {
+            display: none;
+            margin-top: 5px;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+        .social-icon {
+            width: 30px;
+            height: 30px;
+            vertical-align: middle;
+            margin-right: 5px;
+        }
+        .social-link {
+            display: inline-block;
+            margin: 10px;
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            background-color: #222;
+            border-radius: 5px;
+        }
+        .social-link:hover {
+            background-color: #333;
+        }
+        .admin-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #333;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #111;
+            padding: 20px;
+            border-radius: 10px;
+            z-index: 100;
+            width: 80%;
+            max-width: 500px;
+        }
+        .admin-panel input, .admin-panel textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            background-color: #222;
+            border: 1px solid #444;
+            color: white;
+        }
+        .admin-panel button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            margin: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 99;
+        }
+        .password-panel {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #111;
+            padding: 20px;
+            border-radius: 10px;
+            z-index: 101;
+        }
+    </style>
+</head>
+<body>
+    <img src="https://i.ibb.co/SXcTKD2d/1000258031.jpg" alt="Profile Image" class="profile-image" id="profileImage">
+    
+    <div class="info-item" onclick="toggleInfo('name')">Name</div>
+    <div id="name" class="hidden-info">PROFESSOR--PARI</div>
+    
+    <div class="info-item" onclick="toggleInfo('age')">Age</div>
+    <div id="age" class="hidden-info">17 years old</div>
+    
+    <div class="info-item" onclick="toggleInfo('study')">Study</div>
+    <div id="study" class="hidden-info">12 Grade Second year</div>
+    
+    <div class="info-item" onclick="toggleInfo('interest')">My Interest</div>
+    <div id="interest" class="hidden-info">ethical hacking</div>
+    
+    <div class="info-item" onclick="toggleInfo('location')">Location</div>
+    <div id="location" class="hidden-info">PAKISTAN--LAHORE</div>
+    
+    <a href="https://wa.me/923237533251" class="social-link" target="_blank" id="whatsappLink">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" class="social-icon">
+        WhatsApp Number
+    </a>
+    
+    <a href="https://whatsapp.com/channel/0029Vb6mVId5fM5ZiYXtrb0h" class="social-link" target="_blank" id="whatsappChannelLink">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Channel" class="social-icon">
+        WhatsApp Channel
+    </a>
+
+    <button class="admin-btn" onclick="showPasswordPanel()">Admin</button>
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="password-panel" id="passwordPanel">
+        <h3>Enter Admin Password</h3>
+        <input type="password" id="adminPassword" placeholder="Password">
+        <button onclick="checkPassword()">Submit</button>
+        <button onclick="hidePasswordPanel()">Cancel</button>
+    </div>
+
+    <div class="admin-panel" id="adminPanel">
+        <h3>Admin Panel</h3>
+        <div>
+            <label>Profile Image URL:</label>
+            <input type="text" id="adminProfileImage" placeholder="https://example.com/image.jpg">
+        </div>
+        <div>
+            <label>Name:</label>
+            <input type="text" id="adminName" placeholder="PROFESSOR--PARI">
+        </div>
+        <div>
+            <label>Age:</label>
+            <input type="text" id="adminAge" placeholder="17 years old">
+        </div>
+        <div>
+            <label>Study:</label>
+            <input type="text" id="adminStudy" placeholder="12 Grade Second year">
+        </div>
+        <div>
+            <label>Interest:</label>
+            <input type="text" id="adminInterest" placeholder="ethical hacking">
+        </div>
+        <div>
+            <label>Location:</label>
+            <input type="text" id="adminLocation" placeholder="PAKISTAN--LAHORE">
+        </div>
+        <div>
+            <label>WhatsApp Number Link:</label>
+            <input type="text" id="adminWhatsappLink" placeholder="https://wa.me/923237533251">
+        </div>
+        <div>
+            <label>WhatsApp Channel Link:</label>
+            <input type="text" id="adminWhatsappChannelLink" placeholder="https://whatsapp.com/channel/...">
+        </div>
+        <button onclick="saveChanges()">Save Changes</button>
+        <button onclick="hideAdminPanel()">Close</button>
+    </div>
+
+    <script>
+        // Toggle info display
+        function toggleInfo(id) {
+            const element = document.getElementById(id);
+            if (element.style.display === "block") {
+                element.style.display = "none";
+            } else {
+                element.style.display = "block";
+            }
+        }
+
+        // Admin panel functions
+        function showPasswordPanel() {
+            document.getElementById('overlay').style.display = 'block';
+            document.getElementById('passwordPanel').style.display = 'block';
+        }
+
+        function hidePasswordPanel() {
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('passwordPanel').style.display = 'none';
+            document.getElementById('adminPassword').value = '';
+        }
+
+        function checkPassword() {
+            const password = document.getElementById('adminPassword').value;
+            if (password === 'PARI') {
+                hidePasswordPanel();
+                showAdminPanel();
+                loadCurrentData();
+            } else {
+                alert('Incorrect password!');
+            }
+        }
+
+        function showAdminPanel() {
+            document.getElementById('overlay').style.display = 'block';
+            document.getElementById('adminPanel').style.display = 'block';
+        }
+
+        function hideAdminPanel() {
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('adminPanel').style.display = 'none';
+        }
+
+        function loadCurrentData() {
+            document.getElementById('adminProfileImage').value = document.getElementById('profileImage').src;
+            document.getElementById('adminName').value = document.getElementById('name').textContent;
+            document.getElementById('adminAge').value = document.getElementById('age').textContent;
+            document.getElementById('adminStudy').value = document.getElementById('study').textContent;
+            document.getElementById('adminInterest').value = document.getElementById('interest').textContent;
+            document.getElementById('adminLocation').value = document.getElementById('location').textContent;
+            document.getElementById('adminWhatsappLink').value = document.getElementById('whatsappLink').href;
+            document.getElementById('adminWhatsappChannelLink').value = document.getElementById('whatsappChannelLink').href;
+        }
+
+        function saveChanges() {
+            // Update profile image
+            const newImageUrl = document.getElementById('adminProfileImage').value;
+            if (newImageUrl) {
+                document.getElementById('profileImage').src = newImageUrl;
+            }
+
+            // Update text fields
+            document.getElementById('name').textContent = document.getElementById('adminName').value;
+            document.getElementById('age').textContent = document.getElementById('adminAge').value;
+            document.getElementById('study').textContent = document.getElementById('adminStudy').value;
+            document.getElementById('interest').textContent = document.getElementById('adminInterest').value;
+            document.getElementById('location').textContent = document.getElementById('adminLocation').value;
+
+            // Update links
+            document.getElementById('whatsappLink').href = document.getElementById('adminWhatsappLink').value;
+            document.getElementById('whatsappChannelLink').href = document.getElementById('adminWhatsappChannelLink').value;
+
+            alert('Changes saved successfully!');
+            hideAdminPanel();
+        }
+    </script>
+</body>
+</html>
